@@ -1,0 +1,265 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: black;
+  font-family: Helvetica, sans-serif;
+}
+
+/* ---------- Navigation ---------- */
+
+nav {
+  font-family: Helvetica, sans-serif;
+  display: flex;
+  justify-content: center;
+  margin: 1rem 3rem;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  justify-content: space-between;
+  width: 100%;
+}
+
+nav li {
+  margin: 0 1rem;
+}
+
+nav a {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: white;
+  text-decoration: none;
+}
+
+/* ---------- Layout ---------- */
+
+.page {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  cursor: default;
+}
+
+.description {
+  position: fixed;
+  left: 3rem;
+  bottom: 5vh;
+  width: 15vw;
+  cursor: default;
+}
+
+.description p {
+  font-size: 1.3rem;
+  color: white;
+  font-weight: normal;
+}
+
+.description p a {
+  color: white;
+}
+
+.project {
+  position: relative;
+  margin-left: 25vw;
+  width: calc(100% - 25vw);
+  height: auto;       /* only the sketch lives here, and it already fits the screen */
+  overflow-y: visible;
+  scrollbar-width: thin;
+  scrollbar-color: white black;
+}
+
+.project::-webkit-scrollbar {
+  width: 8px;
+}
+
+.project::-webkit-scrollbar-thumb {
+  background-color: white;
+  border-radius: 4px;
+}
+
+/* ---------- Media ---------- */
+
+.images {
+  margin-top: 10px;
+}
+
+/* p5 sketch (iframe): a square fitted to the screen height */
+#sketch-holder {
+  position: relative;
+  width: min(calc(100vh - 10px), 75vw); /* fallback; the script sets the exact fit */
+  aspect-ratio: 1 / 1;
+  margin-left: auto;  /* pushes the sketch against the right edge */
+  overflow: hidden;
+  line-height: 0; /* removes gap under the sketch */
+}
+
+/* the sketch is 600 x 600; the script in index.html scales it to fit */
+#sketch-holder iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 600px;
+  border: 0;
+  transform-origin: top left;
+}
+
+.images img {
+  display: block;
+  width: 75vw;
+  height: auto;
+  object-fit: contain;
+}
+
+.images video {
+  display: block;
+  width: 75vw;
+  height: 90vh;
+  object-fit: cover;
+}
+
+/* ---------- Connect panel ---------- */
+
+.connectlink {
+  position: fixed;
+  top: 6vh;
+  right: -100%;
+  width: 25vw;
+  height: 94vh;
+  background-color: black;
+  color: white;
+  z-index: 1500;
+  transition: right 1s ease;
+  overflow-y: auto;
+}
+
+.connectlink.active {
+  right: 0;
+}
+
+.connectlink p {
+  padding: 50px;
+  font-size: 1.3rem;
+  font-weight: 200;
+  color: white;
+}
+
+.connectlink p a {
+  color: white;
+  text-decoration: none;
+}
+
+.connectlink p a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Tablet / small screens ---------- */
+
+@media screen and (max-width: 750px) {
+  .page {
+    display: block;
+    width: 100%;
+  }
+
+  .thumbnails img {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .title {
+    height: 0;
+    margin: 0;
+    font-size: 0;
+  }
+
+  .description {
+    position: relative;
+    left: 0;
+    bottom: auto;
+    margin: 6vw;
+    width: 88vw;
+  }
+
+  .description p {
+    font-size: 1.2rem;
+  }
+
+  .project {
+    margin-left: 0;
+    width: 100%;
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .images img {
+    width: 100vw;
+  }
+
+  /* on small screens, fit the sketch to the width instead */
+  #sketch-holder {
+    width: 100vw;
+  }
+
+  .images img {
+    object-fit: cover;
+  }
+
+  .images .breathe {
+    height: auto;
+    object-fit: contain;
+  }
+
+  .images video {
+    width: 100vw;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .connectlink {
+    width: 55vw;
+  }
+
+  .connectlink p {
+    padding: 5vw;
+    font-size: 1.2rem;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media screen and (max-width: 480px) {
+  .images .breathe {
+    height: 40vh;
+  }
+
+  .connectlink {
+    width: 100vw;
+  }
+
+  .connectlink p {
+    padding: 10vw;
+  }
+
+  nav {
+    margin: 1rem;
+    height: 4vh;
+    cursor: default;
+  }
+
+  nav li,
+  nav a {
+    cursor: default;
+  }
+
+  nav a {
+    font-size: 1.1rem;
+  }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work in Progress</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a class="work" href="https://krishnathere.github.io/Webfolio/">Webfolio</a></li>
+      <li><a class="about" href="https://krishnathere.github.io/Webfolio/About/">About</a></li>
+      <li><a class="connect" href="/">Connect</a></li>
+    </ul>
+  </nav>
+
+  <!-- Connect panel -->
+  <div class="connectlink">
+    <p>
+      If you enjoyed looking at my work and have any constructive feedback or critique or if you wish to collaborate or just wanna say hi, I am more than happy to connect. You can find me:<br><br>
+      <a href="mailto:shahk153@newschool.com">@email</a><br>
+      <a href="https://www.instagram.com/krishna_shah16o7/">@instagram</a><br>
+      <a href="https://www.linkedin.com/in/krishna-shah-43471a243">@linkedin</a>
+    </p>
+  </div>
+
+  <div class="page">
+
+    <div class="description">
+      <p>
+        Experimental Clock:<br><br>
+        Through this project, I explored different time-metric systems by creating a clock where one full rotation of the hour hand represents one entire day.  The project made me think about how changing the way we measure time can change our perception of it, and showed me how design can challenge familiar systems in simple ways.
+        <br><br><br>
+        September 13, 2026<br>
+        P5.js<br>
+      </p>
+    </div>
+
+    <div class="project">
+      <div class="images">
+        <!-- p5 sketch renders here, full width, no editor UI -->
+        <div id="sketch-holder"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const connect = document.querySelector('.connect');
+    const connectlink = document.querySelector('.connectlink');
+
+    connect.addEventListener('click', (event) => {
+      event.preventDefault();
+      connectlink.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!connectlink.contains(event.target) && !connect.contains(event.target)) {
+        connectlink.classList.remove('active');
+      }
+    });
+  </script>
+
+  <!-- p5.js + your sketch -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <script src="sketch.js"></script>
+
+</body>
+</html>

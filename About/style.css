@@ -7,14 +7,11 @@
   /* Navigation Styling */
   nav {
     font-family: Helvetica, sans-serif;
-    height:30px;
-    background-color: white;
     display: flex;
     justify-content: center; /* Center the navigation */
     margin: 1rem;
     margin-left: 3rem;
     margin-right: 3rem;
-
   
   }
   
@@ -31,16 +28,18 @@
   
   nav a {
     font-size: 1.3rem;
-    font-weight:bold;
-    color: red;
+    font-weight:500;
+    color: white;
     text-decoration: none; /* Remove underline */
     /* text-transform: uppercase; */
   }
   
 
   
+
+  
   body {
-    background-color: #fff;
+    background-color: black;
     font-family: Helvetica, sans-serif;
     display: flex;
     flex-direction: column; /* Make the body a vertical container */
@@ -48,41 +47,41 @@
 }
 
 .connectlink{
-    position: fixed;
-    width:25vw;
-    right:-100%;
-    height:94vh;
-    top:6vh;
-    background-color: white;
-    color:red;
-    z-index:1500;
-    transition:right 1s ease;
-    overflow-y: auto;
-  }
+  position: fixed;
+  width:25vw;
+  right:-100%;
+  height:94vh;
+  top:6vh;
+  background-color: black;
+  color:white;
+  z-index:1500;
+  transition:right 1s ease;
+  overflow-y: auto;
+}
+
+.connectlink p{
+  padding-top: 6vh;
+  padding:50px;
+  font-size: 1.3rem;
+  font-weight:200;
+  color: white;
+  text-decoration: none; /* Remove underline */
   
-  .connectlink p{
-    padding-top: 6vh;
-    padding:50px;
-    font-size: 1.3rem;
-    font-weight:bold;
-    color: red;
-    text-decoration: none; /* Remove underline */
-    
-  }
-  
-  .connectlink p a{
-  
-    color: red;
-    text-decoration: none; /* Remove underline */
-  }
-  
-  
-  .connectlink.active{
-    right:0;
-  }
-  .connectlink p a:hover{
-    text-decoration: underline; /* Remove underline */
-  }
+}
+
+.connectlink p a{
+
+  color: white;
+  text-decoration: none; /* Remove underline */
+}
+
+
+.connectlink.active{
+  right:0;
+}
+.connectlink p a:hover{
+  text-decoration: underline; /* Remove underline */
+}
   
   .content{
     display:flex;
@@ -98,9 +97,9 @@
     
   }
   .aboutme {
-    font-size: 2rem;
-    font-weight: bold;
-    color: red;
+    font-size: 1.8rem;
+    font-weight: 200;
+    color: white;
     padding-left: 45vw;
     padding-right: 10vw;
     padding-top: 10vh;
@@ -109,7 +108,7 @@
     height: 100vh; /* Set a fixed height */
     overflow-y: auto; /* Enable vertical scrolling */
     scrollbar-width: thin; /* Thin scrollbar for modern browsers */
-    scrollbar-color: red white; /* Red scrollbar thumb on white track */
+    scrollbar-color: white black; /* Red scrollbar thumb on white track */
   }
   
   /* For Webkit Browsers (like Chrome and Safari) */
@@ -118,7 +117,7 @@
   }
   
   .aboutme::-webkit-scrollbar-thumb {
-    background-color: red;
+    background-color:white;
     border-radius: 4px;
   }
 
@@ -136,8 +135,8 @@
       right:-100%;
       height:94vh;
       top:6vh;
-      background-color: white;
-      color:red;
+      background-color: black;
+      color:white;
       z-index:1500;
       transition:right 1s ease;
       overflow-y: auto;
@@ -147,8 +146,8 @@
       padding-top: 6vh;
       padding:5vw;
       font-size: 1.2rem;
-      font-weight:bold;
-      color: red;
+      font-weight:200;
+      color: white;
       text-decoration: none; /* Remove underline */
       
     }
@@ -168,8 +167,8 @@
       }
       .aboutme {
         font-size: 1.5rem;
-        font-weight: bold;
-        color: red;
+        font-weight: 200;
+        color: white;
         padding-left: 45vw;
         padding-right: 10vw;
         padding-top: 7vh;
@@ -178,7 +177,7 @@
         height: 100vh; /* Set a fixed height */
         overflow-y: auto; /* Enable vertical scrolling */
         scrollbar-width: thin; /* Thin scrollbar for modern browsers */
-        scrollbar-color: red white; /* Red scrollbar thumb on white track */
+        scrollbar-color: white black; /* Red scrollbar thumb on white track */
       }
    
   }
@@ -191,8 +190,8 @@
       right:-100%;
       height:94vh;
       top:6vh;
-      background-color: white;
-      color:red;
+      background-color: black;
+      color:white;
       z-index:1500;
       transition:right 1s ease;
       overflow-y: auto;
@@ -202,12 +201,12 @@
       padding-top: 6vh;
       padding:10vw;
       font-size: 1.2rem;
-      font-weight:bold;
-      color: red;
+      font-weight:200;
+      color: white;
       text-decoration: none; /* Remove underline */
       
     }
-
+  
     nav {
       cursor:default;
     
@@ -248,11 +247,11 @@
     
     nav a {
     
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     
-    font-weight:bold;
+    font-weight:500;
     
-    color: red;
+    color: white;
     
     text-decoration: none; /* Remove underline */
     
@@ -260,6 +259,7 @@
     /* text-transform: uppercase; */
     
     }
+  
 
     .content{
         display: block; /* Change from flex to block for vertical stacking */
@@ -267,7 +267,7 @@
         width: 100vw;
         overflow-y: auto;
         scrollbar-width: thin; /* Thin scrollbar for modern browsers */
-  scrollbar-color: red white; /* Red scrollbar thumb on white track */
+  scrollbar-color: white black; /* Red scrollbar thumb on white track */
       }
     
       .video video{
@@ -281,9 +281,9 @@
         
       }
       .aboutme {
-        font-size: 1.5rem;
-        font-weight: bold;
-        color: red;
+        font-size: 1.4rem;
+        font-weight: 200;
+        color: white;
         padding-left: 5vw;
         padding-right: 5vw;
         padding-top: 3vh;

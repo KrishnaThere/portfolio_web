@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work in Progress</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a class="work" href="https://krishnathere.github.io/Webfolio/">Webfolio</a></li>
+      <li><a class="about" href="https://krishnathere.github.io/Webfolio/About/">About</a></li>
+      <li><a class="connect" href="/">Connect</a></li>
+    </ul>
+  </nav>
+
+  <!-- Connect panel -->
+  <div class="connectlink">
+    <p>
+      If you enjoyed looking at my work and have any constructive feedback or critique or if you wish to collaborate or just wanna say hi, I am more than happy to connect. You can find me:<br><br>
+      <a href="mailto:shahk153@newschool.com">@email</a><br>
+      <a href="https://www.instagram.com/krishna_shah16o7/">@instagram</a><br>
+      <a href="https://www.linkedin.com/in/krishna-shah-43471a243">@linkedin</a>
+    </p>
+  </div>
+
+  <div class="page">
+
+    <div class="description">
+      <p>
+        <!-- TODO: replace with your title -->
+        Scanning Broadway<br>
+        I took photos of 183 QR codes on Broadway and arranged them inside one big QR code, with all of its elements showing up on hover at the bottom. This data portrait is a juxtaposition between the digital and physical world, using a collection of QR codes in a digital medium while citing the physical places they were found.<br>
+        <br><br><br>
+        <!-- TODO: replace with the date of this assignment -->
+        October 25, 2026<br>
+        P5.js<br>
+      </p>
+    </div>
+
+    <div class="project">
+      <div class="images">
+        <!-- p5 sketch from the p5 editor's full view (no editor controls) -->
+        <div id="sketch-holder">
+          <iframe
+            src="https://editor.p5js.org/krishnagshah1607/full/_ig9SYseF"
+            title="Scanning Broadway, p5.js sketch"
+            scrolling="no"
+            loading="eager"></iframe>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* Connect panel */
+    const connect = document.querySelector('.connect');
+    const connectlink = document.querySelector('.connectlink');
+
+    connect.addEventListener('click', (event) => {
+      event.preventDefault();
+      connectlink.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!connectlink.contains(event.target) && !connect.contains(event.target)) {
+        connectlink.classList.remove('active');
+      }
+    });
+
+    /* Fit the sketch to the screen.
+       The sketch draws a fixed 600 x 600 canvas, so the iframe stays 600 x 600
+       and is scaled up or down to fill the holder. Hover and clicks still line up. */
+    const SKETCH_SIZE = 600;
+    const holder = document.getElementById('sketch-holder');
+    const frame = holder.querySelector('iframe');
+
+    function fitSketch() {
+      const size = holder.clientWidth;
+      frame.style.transform = `scale(${size / SKETCH_SIZE})`;
+    }
+
+    window.addEventListener('resize', fitSketch);
+    fitSketch();
+  </script>
+
+</body>
+</html>
